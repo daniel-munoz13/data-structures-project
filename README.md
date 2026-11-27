@@ -19,8 +19,8 @@ Patients are matched to a doctor of the **specialty they need**: a general docto
 |---|---|---|---|
 | Add / remove doctors easily | `ArrayList<Doctor>` | `MedicalOffice` | Simple to iterate, add and remove |
 | Find employees and patients by ID | `HashMap<Integer, Person>` | `MedicalOffice` | O(1) lookup |
-| Patients waiting (first-in, first-out) | `Queue` (`LinkedList`) | `PatientQueues` | FIFO order |
-| Emergency patients (highest priority first) | `PriorityQueue` | `PatientQueues` | Highest urgency first; ties go to whoever arrived first |
+| Patients waiting (first-in, first-out) | `HashMap<Role, Queue>` (`LinkedList`) | `PatientQueues` | One FIFO line per specialty |
+| Emergency patients (highest priority first) | `HashMap<Role, PriorityQueue>` | `PatientQueues` | One priority queue per specialty; highest urgency first, ties go to whoever arrived first |
 | Patient medical history (order of visits) | `ArrayList<Appointment>` | `Patient` | Keeps visits in the order they happened |
 | Doctor's patients (no duplicates) | `HashSet<Patient>` | `Doctor` | A set never stores the same patient twice |
 | Appointments (easy to view, check availability) | `TreeMap<LocalDateTime, Appointment>` | `Doctor` | Sorted by start time; `floorEntry` / `ceilingEntry` detect overlaps quickly |
@@ -36,7 +36,7 @@ Patients are matched to a doctor of the **specialty they need**: a general docto
 ├── Helpers/
 │   ├── Appointment.java    An appointment (doctor, patient, status, start, end)
 │   ├── IdGenerator.java    Creates unique IDs with a prefix per role
-│   └── PatientQueues.java  Normal waiting queue and emergency priority queue
+│   └── PatientQueues.java  A waiting queue and an emergency priority queue for each specialty
 └── Roles/
     ├── Person.java         Base class + Role enum (GENERAL, PEDIATRIC, NEURO, RETINA, NURSE, SECRETARY, PATIENT)
     ├── Employee.java       Base class for staff
@@ -135,6 +135,6 @@ Dates are entered as `yyyy-MM-dd HH:mm` (for example `2026-12-01 09:30`). Date o
 
 - **Pair / Status_Function:** operations return a `Pair<Status_Function, String>` (SUCCESS or ERROR plus a message), so the menus never deal with exceptions for normal errors like "doctor not available".
 - **Emergency tie-break:** each emergency gets an arrival counter, so patients with equal urgency are served in arrival order.
-- **Specialty matching:** each waiting patient stores the specialty they need; `PatientQueues.pollNextFor(specialty)` returns the first matching patient (emergencies first).
+- **Specialty matching:** each specialty has its own waiting queue and emergency queue, so `PatientQueues.pollNextFor(specialty)` just polls that specialty's emergency queue, and if it is empty, its waiting queue.
 - **Vitals** are stored in `Patient` and cleared when the visit ends, so old values never show up in a later visit.
 - **Walk-in vs scheduled visits:** walk-ins come from the queue (`assignNext` → `finishCurrentVisit`); scheduled ones go through `startVisit` → `registerVisit`.
