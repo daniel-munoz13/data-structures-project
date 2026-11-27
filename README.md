@@ -1,5 +1,4 @@
 # Medical Office Management System
----
 
 ## 1. What the system does
 
