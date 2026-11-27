@@ -8,7 +8,7 @@ import Helpers.Appointment;
 import Roles.*;
 import Roles.Person.Role;
 
-public class Main {
+public class main {
     static MedicalOffice MO = new MedicalOffice();
     static Scanner sc = new Scanner(System.in);
     static final DateTimeFormatter FMT = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
