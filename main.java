@@ -87,6 +87,7 @@ public class main {
     }
 
     public static void secretaryMenu(Secretary s) {
+        System.out.println("");
         System.out.println("Welcome Secretary " + s.getName() + " - ID: " + s.getID());
 
         boolean running = true;
@@ -102,7 +103,9 @@ public class main {
                      7 - Show available doctors
                      8 - Find doctors by specialty
                      9 - Show today's appointments
-                    10 - Show patient history
+                     10 - Show patient history
+                     11 - Remove an employee
+                     12 - Show recent completed visits
                      0 - Log out
                     """);
 
@@ -195,6 +198,8 @@ public class main {
     static void doctorMenu(Doctor d){ 
         boolean running = true;
         while (running) {
+            System.out.println("");
+            System.out.println("Welcome " + d.getName() + " - ID: " + d.getID());
             System.out.println("""
                     MENU:
                      1 - Check patient history
@@ -261,6 +266,7 @@ public class main {
     }
 
     static void nurseMenu(Nurse n) {
+        System.out.println("");
         System.out.println("Welcome Nurse " + n.getName() + " - ID: " + n.getID());
         boolean running = true;
         while (running) {
@@ -308,6 +314,7 @@ public class main {
     }
 
     static void patientMenu(Patient p) {
+        System.out.println("");
         System.out.println("Welcome " + p.getName() + " - ID: " + p.getID());
         boolean running = true;
         while (running) {
