@@ -153,7 +153,7 @@ public class main {
                             System.out.println(p.getID() + " | " + p.getName());
                         System.out.println("-- Waiting --");
                         for (Patient p : MO.getWaitingPatients())
-                            System.out.println(p.getID() + " | " + p.getName());
+                            System.out.println(p.getID() + " | " + p.getName() + " | " + p.getSpecialty());
                     }
                     case 7 -> {
                         for (Doctor d : MO.getAvailableDoctors())
@@ -286,7 +286,7 @@ public class main {
                             System.out.println(p.getID() + " | " + p.getName());
                         System.out.println("-- Waiting --");
                         for (Patient p : MO.getWaitingPatients())
-                            System.out.println(p.getID() + " | " + p.getName());
+                            System.out.println(p.getID() + " | " + p.getName() + " | " + p.getSpecialty());
                     }
                     case 2 -> {
                         System.out.print("Patient ID: ");
